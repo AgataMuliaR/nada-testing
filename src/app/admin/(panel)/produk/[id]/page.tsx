@@ -16,7 +16,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
 
   return (
     <div className="max-w-4xl">
-      <h1 className="mb-6 text-4xl">Ubah produk</h1>
+      <h1 className="mb-8 text-[2.5rem] leading-tight">Ubah produk</h1>
       <ProductForm
         stories={stories}
         initial={{

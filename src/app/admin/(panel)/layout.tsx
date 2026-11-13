@@ -13,9 +13,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
-      <aside className="border-b border-sand bg-sand/40 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+      <aside className="border-b border-line bg-sand-soft lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-4 py-3 lg:block lg:px-6 lg:py-7">
-          <Link href="/admin" className="font-serif text-3xl tracking-[0.16em]">NADA</Link>
+          <Link href="/admin" className="font-serif text-3xl leading-none tracking-[0.22em]">NADA</Link>
           <p className="caps hidden text-muted lg:mt-1 lg:block">Panel admin</p>
         </div>
         <AdminNav badges={{ "/admin/pesanan": newOrders, "/admin/pesan": unread }} />

@@ -24,7 +24,7 @@ export function AdminNav({ badges }: { badges: Record<string, number> }) {
             key={i.href}
             href={i.href}
             aria-current={active ? "page" : undefined}
-            className={`flex shrink-0 items-center justify-between gap-3 rounded-md px-3 py-2.5 text-sm transition-colors duration-200 ${
+            className={`flex shrink-0 items-center justify-between gap-3 rounded-[2px] px-3 py-2.5 text-sm transition-colors duration-200 ${
               active ? "bg-deep text-white" : "hover:bg-sand"
             }`}
           >
@@ -35,7 +35,7 @@ export function AdminNav({ badges }: { badges: Record<string, number> }) {
           </Link>
         );
       })}
-      <Link href="/" target="_blank" className="shrink-0 rounded-md px-3 py-2.5 text-sm hover:bg-sand lg:hidden">Lihat situs ↗</Link>
+      <Link href="/" target="_blank" className="shrink-0 rounded-[2px] px-3 py-2.5 text-sm hover:bg-sand lg:hidden">Lihat situs ↗</Link>
     </nav>
   );
 }

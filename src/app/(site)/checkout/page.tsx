@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Checkout", robots: { index: false } 
 export default async function CheckoutPage() {
   const [user, s] = await Promise.all([requireUser("/checkout"), getSettings()]);
   return (
-    <div className="wrap pt-10">
-      <h1 className="text-5xl">Checkout</h1>
+    <div className="wrap page-top">
+      <h1 className="h-page enter enter-1">Checkout</h1>
       <CheckoutForm defaultName={user.name} shippingFee={s.shippingFee} freeShippingMin={s.freeShippingMin} />
     </div>
   );

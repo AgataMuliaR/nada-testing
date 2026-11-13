@@ -69,14 +69,14 @@ export function SearchBar() {
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Tutup pencarian" : "Buka pencarian"}
         aria-expanded={open}
-        className="grid size-11 place-items-center rounded-md text-ink transition-colors hover:bg-sand"
+        className="icon-btn"
       >
         {open ? <CloseIcon /> : <SearchIcon />}
       </button>
 
       {open && (
-        <div className="fixed inset-x-0 top-16 z-40 border-b border-sand bg-ivory shadow-sm fade-in">
-          <div className="wrap py-4">
+        <div className="slide-down fixed inset-x-0 top-16 z-40 border-b border-line bg-ivory shadow-[0_12px_32px_-20px_rgba(35,35,27,0.25)]">
+          <div className="wrap py-5">
             <form
               role="search"
               onSubmit={(e) => {
@@ -92,7 +92,7 @@ export function SearchBar() {
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Cari abaya, warna, atau kisah…"
                 autoComplete="off"
-                className="input !py-3 text-base"
+                className="input !border-0 !border-b !border-line !bg-transparent !px-0 !py-3 font-serif !text-2xl !ring-0 focus:!border-deep"
               />
             </form>
 
@@ -111,14 +111,14 @@ export function SearchBar() {
                       <ul>
                         {res.products.map((p) => (
                           <li key={p.slug}>
-                            <Link href={`/shop/${p.slug}`} className="flex items-center gap-3 rounded-md p-2 hover:bg-sand">
+                            <Link href={`/shop/${p.slug}`} className="flex items-center gap-3 rounded-[2px] p-2 transition-colors duration-200 hover:bg-sand-soft">
                               {p.image && (
                                 // eslint-disable-next-line @next/next/no-img-element
-                                <img src={p.image} alt="" className="h-14 w-11 rounded-sm object-cover" />
+                                <img src={p.image} alt="" className="h-14 w-11 rounded-[2px] bg-sand-soft object-cover" />
                               )}
                               <span className="text-sm">
                                 <span className="block font-medium">{p.name}</span>
-                                <span className="text-muted">{formatRupiah(p.price)}</span>
+                                <span className="price text-muted">{formatRupiah(p.price)}</span>
                               </span>
                             </Link>
                           </li>
@@ -132,7 +132,7 @@ export function SearchBar() {
                       <ul>
                         {res.stories.map((s) => (
                           <li key={s.slug}>
-                            <Link href={`/kisah/${s.slug}`} className="block rounded-md p-2 text-sm hover:bg-sand">
+                            <Link href={`/kisah/${s.slug}`} className="block rounded-[2px] p-2 font-serif text-lg leading-snug transition-colors duration-200 hover:bg-sand-soft">
                               {s.title}
                             </Link>
                           </li>

@@ -10,9 +10,9 @@ export default async function AdminLoginPage() {
   return (
     <div className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-sm">
-        <p className="text-center font-serif text-4xl tracking-[0.16em]">NADA</p>
+        <p className="text-center font-serif text-[2.75rem] leading-none tracking-[0.22em]">NADA</p>
         <p className="caps mt-2 text-center text-muted">Panel admin</p>
-        <div className="card mt-8 p-6"><AdminLoginForm /></div>
+        <div className="card mt-8 p-6 sm:p-8"><AdminLoginForm /></div>
       </div>
     </div>
   );

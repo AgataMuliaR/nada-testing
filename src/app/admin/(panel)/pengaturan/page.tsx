@@ -8,7 +8,7 @@ export default async function SettingsPage() {
   const s = await getSettings();
   return (
     <div className="max-w-4xl">
-      <h1 className="text-4xl">Pengaturan situs</h1>
+      <h1 className="text-[2.5rem] leading-tight">Pengaturan situs</h1>
       <p className="mt-2 text-sm text-muted">
         Pembayaran online (Midtrans): <strong className="font-medium">{midtransEnabled() ? "aktif" : "belum aktif — pembeli memakai transfer manual + konfirmasi WhatsApp"}</strong>
       </p>

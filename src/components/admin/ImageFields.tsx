@@ -47,7 +47,7 @@ export function SingleImageField({
     <div>
       <p className="field-label">{label}</p>
       <input type="hidden" name={name} value={url} />
-      <div className={`${aspect} max-w-md overflow-hidden rounded-md border border-dashed border-stone/60 bg-sand/50`}>
+      <div className={`${aspect} max-w-md overflow-hidden rounded-[2px] border border-dashed border-stone/60 bg-sand-soft`}>
         {url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={url} alt="" className="h-full w-full object-cover" />
@@ -102,7 +102,7 @@ export function MultiImageField({ value, onChange }: { value: string[]; onChange
       <ul className="flex flex-wrap gap-3">
         {value.map((src, i) => (
           <li key={src} className="w-24">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-sand">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-sand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={`Foto ${i + 1}`} className="h-full w-full object-cover" />
               {i === 0 && <span className="badge absolute left-1 top-1">Utama</span>}
@@ -116,7 +116,7 @@ export function MultiImageField({ value, onChange }: { value: string[]; onChange
         ))}
         {value.length < 10 && (
           <li className="w-24">
-            <button type="button" disabled={busy} onClick={() => file.current?.click()} className="grid aspect-[3/4] w-full place-items-center rounded-md border border-dashed border-stone/60 text-xs text-muted transition-colors hover:border-deep hover:text-deep">
+            <button type="button" disabled={busy} onClick={() => file.current?.click()} className="grid aspect-[3/4] w-full place-items-center rounded-[2px] border border-dashed border-stone/60 text-xs text-muted transition-colors hover:border-deep hover:text-deep">
               <span className="flex flex-col items-center gap-1">
                 <PlusIcon width={20} />
                 {busy ? "Mengunggah…" : "Tambah foto"}

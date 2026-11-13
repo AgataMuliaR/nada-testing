@@ -5,8 +5,8 @@ export const metadata: Metadata = { title: "Keranjang", robots: { index: false }
 
 export default function CartPage() {
   return (
-    <div className="wrap pt-10">
-      <h1 className="text-5xl">Keranjang</h1>
+    <div className="wrap page-top">
+      <h1 className="h-page enter enter-1">Keranjang</h1>
       <CartView />
     </div>
   );

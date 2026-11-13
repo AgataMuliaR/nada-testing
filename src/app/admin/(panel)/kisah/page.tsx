@@ -11,15 +11,15 @@ export default async function StoriesAdminPage({ searchParams }: { searchParams:
   return (
     <div className="max-w-5xl">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-4xl">Kisah</h1>
+        <h1 className="text-[2.5rem] leading-tight">Kisah</h1>
         <Link href="/admin/kisah/baru" className="btn-primary">Tulis kisah</Link>
       </div>
-      {disimpan && <p role="status" className="mt-4 rounded-md border border-sage bg-sage/30 px-4 py-2.5 text-sm">Kisah disimpan.</p>}
+      {disimpan && <p role="status" className="mt-4 rounded-[2px] border border-sage bg-sage/30 px-4 py-2.5 text-sm">Kisah disimpan.</p>}
       {stories.length === 0 ? <p className="mt-10 text-muted">Belum ada kisah.</p> : (
-        <ul className="mt-6 divide-y divide-sand border-y border-sand">
+        <ul className="mt-6 divide-y divide-line border-y border-line">
           {stories.map((s) => (
             <li key={s.id} className="flex flex-wrap items-center gap-4 py-4">
-              <div className="aspect-[3/2] w-24 shrink-0 overflow-hidden rounded-sm bg-sand">
+              <div className="aspect-[3/2] w-24 shrink-0 overflow-hidden rounded-[2px] bg-sand">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {s.cover && <img src={s.cover} alt="" className="h-full w-full object-cover" />}
               </div>

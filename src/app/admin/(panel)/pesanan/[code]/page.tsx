@@ -17,7 +17,7 @@ export default async function OrderAdminPage({ params }: { params: Promise<{ cod
       <Link href="/admin/pesanan" className="link text-sm">← Semua pesanan</Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-4xl">{o.code}</h1>
+          <h1 className="text-[2.5rem] leading-tight">{o.code}</h1>
           <p className="mt-1 text-sm text-muted">Dibuat {formatDateTime(o.createdAt)}</p>
         </div>
         <span className="tag !text-sm">{ORDER_LABEL[o.status]}</span>
@@ -27,10 +27,10 @@ export default async function OrderAdminPage({ params }: { params: Promise<{ cod
         <div className="space-y-8">
           <section>
             <h2 className="text-2xl">Item</h2>
-            <ul className="mt-3 divide-y divide-sand border-y border-sand">
+            <ul className="mt-3 divide-y divide-line border-y border-line">
               {o.items.map((it) => (
                 <li key={it.id} className="flex gap-4 py-3">
-                  <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-sm bg-sand">
+                  <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-[2px] bg-sand">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {it.image && <img src={it.image} alt="" className="h-full w-full object-cover" />}
                   </div>

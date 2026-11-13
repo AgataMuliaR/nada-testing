@@ -14,21 +14,21 @@ export default async function ProductsAdminPage({ searchParams }: { searchParams
   return (
     <div className="max-w-5xl">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-4xl">Produk</h1>
+        <h1 className="text-[2.5rem] leading-tight">Produk</h1>
         <Link href="/admin/produk/baru" className="btn-primary">Tambah produk</Link>
       </div>
-      {disimpan && <p role="status" className="mt-4 rounded-md border border-sage bg-sage/30 px-4 py-2.5 text-sm">Produk disimpan.</p>}
+      {disimpan && <p role="status" className="mt-4 rounded-[2px] border border-sage bg-sage/30 px-4 py-2.5 text-sm">Produk disimpan.</p>}
 
       {products.length === 0 ? (
         <p className="mt-10 text-muted">Belum ada produk.</p>
       ) : (
-        <ul className="mt-6 divide-y divide-sand border-y border-sand">
+        <ul className="mt-6 divide-y divide-line border-y border-line">
           {products.map((p) => {
             const stock = p.colors.flatMap((c) => c.variants).reduce((n, v) => n + v.stock, 0);
             const img = p.colors[0]?.images[0]?.url;
             return (
               <li key={p.id} className="flex flex-wrap items-center gap-4 py-4">
-                <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-sm bg-sand">
+                <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-[2px] bg-sand">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {img && <img src={img} alt="" className="h-full w-full object-cover" />}
                 </div>

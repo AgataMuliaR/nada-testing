@@ -8,7 +8,7 @@ export default async function MessagesAdminPage() {
   const messages = await db.message.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
   return (
     <div className="max-w-4xl">
-      <h1 className="text-4xl">Pesan Contact</h1>
+      <h1 className="text-[2.5rem] leading-tight">Pesan Contact</h1>
       {messages.length === 0 ? <p className="mt-10 text-muted">Belum ada pesan.</p> : (
         <ul className="mt-6 space-y-3">
           {messages.map((m) => (

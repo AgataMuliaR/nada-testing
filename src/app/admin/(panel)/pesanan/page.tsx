@@ -17,7 +17,7 @@ export default async function OrdersAdminPage({ searchParams }: { searchParams: 
 
   return (
     <div className="max-w-5xl">
-      <h1 className="text-4xl">Pesanan</h1>
+      <h1 className="text-[2.5rem] leading-tight">Pesanan</h1>
       <nav aria-label="Saring status" className="mt-5 flex flex-wrap gap-2">
         {[undefined, ...ORDER_STATUSES].map((s) => (
           <Link
@@ -32,10 +32,10 @@ export default async function OrdersAdminPage({ searchParams }: { searchParams: 
       </nav>
 
       {orders.length === 0 ? <p className="mt-10 text-muted">Tidak ada pesanan.</p> : (
-        <ul className="mt-6 divide-y divide-sand border-y border-sand">
+        <ul className="mt-6 divide-y divide-line border-y border-line">
           {orders.map((o) => (
             <li key={o.id}>
-              <Link href={`/admin/pesanan/${o.code}`} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm hover:bg-sand/40">
+              <Link href={`/admin/pesanan/${o.code}`} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm hover:bg-sand-soft">
                 <span>
                   <span className="block font-medium">{o.code}</span>
                   <span className="text-muted">{o.user.name} · {formatDateTime(o.createdAt)} · {o.items.reduce((n, i) => n + i.qty, 0)} item</span>

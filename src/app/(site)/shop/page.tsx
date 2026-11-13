@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listActiveProducts, toCard } from "@/lib/catalog";
 import { ProductCard } from "@/components/ProductCard";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -20,34 +21,38 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   const products = await listActiveProducts({ sort });
 
   return (
-    <div className="wrap pt-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="caps text-deep">Shop</p>
-          <h1 className="mt-2 text-5xl">Semua koleksi</h1>
+    <div className="wrap page-top">
+      <header className="grid gap-8 border-b border-line pb-8 md:grid-cols-12 md:items-end md:gap-8">
+        <div className="md:col-span-7">
+          <p className="caps enter enter-1 text-deep">Shop</p>
+          <h1 className="h-page enter enter-2 mt-3">Semua koleksi</h1>
         </div>
-        <nav aria-label="Urutkan produk" className="flex flex-wrap gap-2">
-          {SORTS.map((s) => (
-            <Link
-              key={s.key}
-              href={s.key === "terbaru" ? "/shop" : `/shop?urut=${s.key}`}
-              aria-current={sort === s.key ? "true" : undefined}
-              className={`rounded-full border px-4 py-1.5 text-sm transition-colors duration-200 ${
-                sort === s.key ? "border-deep bg-deep text-white" : "border-stone/50 hover:border-deep"
-              }`}
-            >
-              {s.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="enter enter-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:col-span-5 md:justify-end">
+          <p className="text-sm text-muted md:hidden">{products.length} produk</p>
+          <nav aria-label="Urutkan produk" className="flex flex-wrap gap-x-6 gap-y-2">
+            {SORTS.map((s) => (
+              <Link
+                key={s.key}
+                href={s.key === "terbaru" ? "/shop" : `/shop?urut=${s.key}`}
+                aria-current={sort === s.key ? "true" : undefined}
+                className={`link-draw flex min-h-11 items-end pb-1 text-sm transition-colors duration-200 hover:text-deep ${
+                  sort === s.key ? "!bg-[length:100%_1px] text-deep" : "text-muted"
+                }`}
+              >
+                {s.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </header>
+      <p className="mt-4 hidden text-sm text-muted md:block">{products.length} produk</p>
 
       {products.length === 0 ? (
         <p className="mt-16 text-center text-muted">Belum ada produk. Segera hadir.</p>
       ) : (
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+        <Reveal stagger className="mt-8 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 md:mt-10 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-16">
           {products.map((p, i) => <ProductCard key={p.id} p={toCard(p)} priority={i < 4} />)}
-        </div>
+        </Reveal>
       )}
     </div>
   );

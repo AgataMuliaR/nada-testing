@@ -45,7 +45,7 @@ export function RichEditor({ name, initial }: { name: string; initial: string })
   return (
     <div>
       <input type="hidden" name={name} value={html} />
-      <div role="toolbar" aria-label="Format teks" className="flex flex-wrap gap-0.5 rounded-t-md border border-b-0 border-stone/60 bg-sand/60 p-1">
+      <div role="toolbar" aria-label="Format teks" className="flex flex-wrap gap-0.5 rounded-t-md border border-b-0 border-stone/60 bg-sand-soft p-1">
         <button type="button" className={BTN} onMouseDown={keep} onClick={() => cmd("bold")} aria-label="Tebal"><b>B</b></button>
         <button type="button" className={BTN} onMouseDown={keep} onClick={() => cmd("italic")} aria-label="Miring"><i>I</i></button>
         <button type="button" className={BTN} onMouseDown={keep} onClick={() => cmd("formatBlock", "<h2>")}>Judul</button>

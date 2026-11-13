@@ -2,10 +2,14 @@
 
 /* Palet dan tipografi NADA (PRD bagian 7).
    Catatan kontras: Stone (#8C8C82) hanya ±3:1 di atas Ivory, sehingga dipakai untuk garis dan placeholder saja.
-   Teks sekunder memakai Muted (#5E5E55) yang lolos WCAG AA (≥4,5:1) di atas Ivory maupun Sand. */
+   Teks sekunder memakai Muted (#5E5E55) yang lolos WCAG AA (≥4,5:1) di atas Ivory maupun Sand.
+   Turunan (paper, sand-soft, line, deep-dark) hanya tint/shade dari palet inti — tidak ada warna baru. */
 @theme {
   --color-ivory: #f6f3ec;
+  --color-paper: #fbf9f5;      /* ivory lebih terang: panel & formulir */
   --color-sand: #e6dfd1;
+  --color-sand-soft: #eee9df;  /* antara ivory & sand: latar foto */
+  --color-line: #dcd3c2;       /* sand sedikit lebih gelap: garis rambut */
   --color-sage: #b7c4b2;
   --color-deep: #5f705f;
   --color-deep-dark: #4d5c4d;
@@ -15,115 +19,260 @@
   --color-clay: #b88e78;
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --header-h: 4rem;
 }
 
+/* Aturan dasar berada di layer base agar utility Tailwind (font-sans, leading-*, dll.) tetap menang. */
+@layer base {
 :root {
   color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 body {
   background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   font-weight: 500;
-  letter-spacing: -0.005em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
+
+p { text-wrap: pretty; }
 
 :focus-visible {
   outline: 2px solid var(--color-deep);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 ::selection {
   background: var(--color-sage);
 }
+}
 
+/* ---------- Tata letak ---------- */
 @utility wrap {
-  @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
 }
+/* Ritme vertikal: satu jarak untuk semua section */
+@utility section-y {
+  @apply py-20 md:py-28;
+}
+@utility page-top {
+  @apply pt-10 md:pt-16;
+}
+
+/* ---------- Tipografi ---------- */
 @utility caps {
-  @apply text-[11px] font-medium uppercase tracking-[0.18em];
+  @apply font-sans text-[11px] font-medium uppercase leading-normal tracking-[0.2em];
 }
+@utility display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+@utility h-page {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+@utility h-section {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+@utility lede {
+  @apply text-[17px] leading-relaxed text-muted;
+}
+@utility price {
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Tombol ---------- */
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-6 py-2.5 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[2px] px-7 py-3 text-[13px] font-medium uppercase tracking-[0.14em] select-none disabled:cursor-not-allowed disabled:opacity-50;
+  transition: background-color 200ms var(--ease-calm), color 200ms var(--ease-calm),
+    border-color 200ms var(--ease-calm), transform 120ms var(--ease-calm);
+  &:active:not(:disabled) { transform: translateY(1px); }
+  & svg { transition: transform 200ms var(--ease-calm); }
+  &:hover:not(:disabled) svg.nudge { transform: translateX(3px); }
 }
 @utility btn-primary {
   @apply btn bg-deep text-white hover:bg-deep-dark;
 }
 @utility btn-outline {
-  @apply btn border border-deep text-deep hover:bg-deep hover:text-white;
+  @apply btn border border-ink/80 text-ink hover:border-deep hover:bg-deep hover:text-white;
 }
 @utility btn-quiet {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-sand disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[2px] px-3 py-2.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-sand hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
 }
+@utility icon-btn {
+  @apply relative grid size-11 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-sand;
+}
+
+/* ---------- Formulir ---------- */
 @utility input {
-  @apply w-full rounded-md border border-stone/60 bg-white/70 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-stone transition-colors duration-200 focus:border-deep focus:bg-white focus:outline-none focus:ring-1 focus:ring-deep;
+  @apply w-full rounded-[2px] border border-line bg-paper px-3.5 py-3 text-[15px] text-ink placeholder:text-stone transition-colors duration-200 hover:border-stone/70 focus:border-deep focus:bg-white focus:outline-none focus:ring-1 focus:ring-deep;
 }
 @utility field-label {
   @apply mb-1.5 block text-sm font-medium text-ink;
 }
+
+/* ---------- Permukaan ---------- */
 @utility card {
-  @apply rounded-lg border border-sand bg-white/60;
+  @apply rounded-[2px] border border-line bg-paper;
+}
+@utility panel {
+  @apply rounded-[2px] bg-sand-soft;
 }
 @utility badge {
-  @apply inline-block rounded-sm bg-clay px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-ink;
+  @apply inline-block bg-ivory px-2 py-1 text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-ink;
 }
 @utility tag {
-  @apply inline-block rounded-full bg-sand px-2.5 py-0.5 text-xs font-medium text-ink;
+  @apply inline-block rounded-full bg-sand px-3 py-1 text-xs font-medium text-ink;
 }
 @utility link {
-  @apply text-deep underline decoration-sage underline-offset-4 transition-colors hover:decoration-deep;
+  @apply text-deep underline decoration-sage decoration-1 underline-offset-4 transition-colors duration-200 hover:text-deep-dark hover:decoration-deep;
+}
+/* Garis bawah yang ditarik dari kiri saat hover */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 300ms var(--ease-calm), color 200ms var(--ease-calm);
+  &:hover, &[aria-current="page"] { background-size: 100% 1px; }
+}
+@utility hairline {
+  @apply border-line;
 }
 
+/* Bingkai foto: zoom tipis saat hover kartu (.group) */
+@utility photo-frame {
+  @apply relative block overflow-hidden rounded-[2px] bg-sand-soft;
+  & img { transition: transform 400ms var(--ease-calm), opacity 260ms var(--ease-calm); }
+}
+@utility photo-zoom {
+  &:hover img, &:focus-within img { transform: scale(1.03); }
+}
+
+/* ---------- Gerak ---------- */
 /* Pergantian foto lembut (200–300 ms) */
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 .fade-in {
-  animation: fade-in 260ms ease-out;
+  animation: fade-in 260ms var(--ease-calm);
 }
+
+/* Entrance hero: sekali saat halaman dimuat */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes settle {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: rise 400ms var(--ease-calm) both; }
+.enter-1 { animation-delay: 60ms; }
+.enter-2 { animation-delay: 140ms; }
+.enter-3 { animation-delay: 220ms; }
+.enter-4 { animation-delay: 300ms; }
+.enter-photo { animation: settle 400ms var(--ease-calm) both; }
+
+/* Reveal saat scroll (lihat components/Reveal.tsx). Hanya disembunyikan bila JS aktif. */
+@media (scripting: enabled) {
+  [data-reveal]:not([data-shown]) { opacity: 0; transform: translateY(16px); }
+  [data-reveal-stagger]:not([data-shown]) > * { opacity: 0; transform: translateY(12px); }
+}
+[data-reveal] { transition: opacity 400ms var(--ease-calm), transform 400ms var(--ease-calm); }
+[data-reveal-stagger] > * { transition: opacity 400ms var(--ease-calm), transform 400ms var(--ease-calm); }
+[data-reveal-stagger] > :nth-child(2) { transition-delay: 60ms; }
+[data-reveal-stagger] > :nth-child(3) { transition-delay: 120ms; }
+[data-reveal-stagger] > :nth-child(4) { transition-delay: 180ms; }
+[data-reveal-stagger] > :nth-child(n + 5) { transition-delay: 220ms; }
+
+/* Badge keranjang & pesan status: muncul dengan "pop" kecil */
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 320ms var(--ease-calm); }
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.slide-down { animation: slide-down 260ms var(--ease-calm); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+  [data-reveal], [data-reveal-stagger] > * { opacity: 1 !important; transform: none !important; }
 }
 
-/* Isi artikel Kisah */
+/* ---------- Isi artikel Kisah ---------- */
 .prose-nada {
   font-size: 1.0625rem;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--color-ink);
 }
-.prose-nada > * + * { margin-top: 1.1em; }
-.prose-nada h2 { font-size: 1.75rem; line-height: 1.2; margin-top: 1.9em; }
-.prose-nada h3 { font-size: 1.4rem; line-height: 1.25; margin-top: 1.6em; }
-.prose-nada a { color: var(--color-deep); text-decoration: underline; text-underline-offset: 3px; }
+.prose-nada > * + * { margin-top: 1.15em; }
+.prose-nada > p:first-child::first-letter {
+  font-family: var(--font-serif);
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.85;
+  padding: 0.08em 0.1em 0 0;
+  color: var(--color-deep);
+}
+.prose-nada h2 { font-size: 2rem; line-height: 1.15; margin-top: 1.9em; }
+.prose-nada h3 { font-size: 1.5rem; line-height: 1.25; margin-top: 1.6em; }
+.prose-nada a { color: var(--color-deep); text-decoration: underline; text-decoration-color: var(--color-sage); text-underline-offset: 3px; }
+.prose-nada a:hover { text-decoration-color: var(--color-deep); }
 .prose-nada ul { list-style: disc; padding-left: 1.4em; }
 .prose-nada ol { list-style: decimal; padding-left: 1.4em; }
 .prose-nada li + li { margin-top: .35em; }
 .prose-nada blockquote {
-  border-left: 2px solid var(--color-sage);
-  padding-left: 1.1em;
+  border-left: 1px solid var(--color-deep);
+  padding: 0.2em 0 0.2em 1.25em;
+  margin-block: 1.8em;
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  line-height: 1.45;
+  font-size: 1.6rem;
+  line-height: 1.4;
   color: var(--color-deep);
 }
-.prose-nada img { width: 100%; height: auto; border-radius: 6px; }
-.prose-nada hr { border-color: var(--color-sand); }
+.prose-nada img { width: 100%; height: auto; border-radius: 2px; }
+.prose-nada hr { border-color: var(--color-line); margin-block: 2.5em; }
 
 /* Editor teks admin */
 .editor:empty::before {

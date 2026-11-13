@@ -12,7 +12,7 @@ export type StoryCardData = {
 export function StoryCard({ s }: { s: StoryCardData }) {
   return (
     <article className="group">
-      <Link href={`/kisah/${s.slug}`} className="block aspect-[3/2] overflow-hidden rounded-md bg-sand">
+      <Link href={`/kisah/${s.slug}`} className="photo-frame photo-zoom aspect-[3/2]" tabIndex={-1} aria-hidden>
         {s.cover && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -21,15 +21,15 @@ export function StoryCard({ s }: { s: StoryCardData }) {
             loading="lazy"
             width={1200}
             height={800}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover"
           />
         )}
       </Link>
-      <p className="caps mt-4 text-muted">{formatDate(s.publishedAt)}</p>
-      <h3 className="mt-1.5 font-serif text-2xl leading-snug">
-        <Link href={`/kisah/${s.slug}`} className="hover:text-deep">{s.title}</Link>
+      <p className="caps mt-5 text-muted">{formatDate(s.publishedAt)}</p>
+      <h3 className="mt-2 font-serif text-[1.625rem] leading-snug">
+        <Link href={`/kisah/${s.slug}`} className="transition-colors duration-200 hover:text-deep">{s.title}</Link>
       </h3>
-      <p className="mt-2 line-clamp-3 text-[15px] text-muted">{s.excerpt}</p>
+      <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-muted">{s.excerpt}</p>
     </article>
   );
 }

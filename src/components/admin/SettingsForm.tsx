@@ -109,7 +109,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
         </div>
       </section>
 
-      <div className="sticky bottom-0 -mx-4 space-y-3 border-t border-sand bg-ivory/95 px-4 py-4 sm:mx-0 sm:px-0">
+      <div className="sticky bottom-0 -mx-4 space-y-3 border-t border-line bg-ivory/95 px-4 py-4 sm:mx-0 sm:px-0">
         <FormMessage state={state} />
         <button type="submit" disabled={pending} className="btn-primary">{pending ? "Menyimpan…" : "Simpan pengaturan"}</button>
       </div>

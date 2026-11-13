@@ -39,9 +39,11 @@ export default async function ProductPage({
   if (!p) notFound();
 
   return (
-    <div className="wrap pt-8">
-      <nav aria-label="Jejak halaman" className="mb-6 text-sm text-muted">
-        <Link href="/shop" className="hover:text-deep">Shop</Link> <span aria-hidden>/</span> <span className="text-ink">{p.name}</span>
+    <div className="wrap pt-6 md:pt-8">
+      <nav aria-label="Jejak halaman" className="caps mb-6 flex items-center gap-2 text-muted md:mb-8">
+        <Link href="/shop" className="link-draw transition-colors duration-200 hover:text-deep">Shop</Link>
+        <span aria-hidden className="text-stone">/</span>
+        <span className="truncate text-ink">{p.name}</span>
       </nav>
       <ProductView
         name={p.name}

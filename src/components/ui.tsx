@@ -47,8 +47,8 @@ export function FormMessage({ state }: { state: FormState }) {
   return (
     <p
       role={err ? "alert" : "status"}
-      className={`rounded-md border px-3.5 py-2.5 text-sm ${
-        err ? "border-clay bg-clay/15 text-ink" : "border-sage bg-sage/30 text-ink"
+      className={`slide-down rounded-[2px] border px-3.5 py-2.5 text-sm ${
+        err ? "border-clay bg-clay/15 text-ink" : "border-sage bg-sage/25 text-ink"
       }`}
     >
       {state.error ?? state.ok}

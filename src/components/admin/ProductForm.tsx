@@ -159,7 +159,7 @@ export function ProductForm({
               <div>
                 <label htmlFor={`ch-${c.key}`} className="field-label">Kode warna (swatch)</label>
                 <div className="flex items-center gap-2">
-                  <input id={`ch-${c.key}`} type="color" value={c.hex} onChange={(e) => patch(c.key, { hex: e.target.value })} className="h-11 w-14 cursor-pointer rounded-md border border-stone/60 bg-white p-1" />
+                  <input id={`ch-${c.key}`} type="color" value={c.hex} onChange={(e) => patch(c.key, { hex: e.target.value })} className="h-11 w-14 cursor-pointer rounded-[2px] border border-stone/60 bg-white p-1" />
                   <input aria-label="Kode warna heksadesimal" className="input !w-28 font-mono text-sm" value={c.hex} maxLength={7} onChange={(e) => patch(c.key, { hex: e.target.value })} />
                 </div>
               </div>
@@ -222,7 +222,7 @@ export function ProductForm({
         )}
       </section>
 
-      <div className="sticky bottom-0 -mx-4 space-y-3 border-t border-sand bg-ivory/95 px-4 py-4 sm:mx-0 sm:px-0">
+      <div className="sticky bottom-0 -mx-4 space-y-3 border-t border-line bg-ivory/95 px-4 py-4 sm:mx-0 sm:px-0">
         <FormMessage state={state} />
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" disabled={pending} onClick={() => submit("ACTIVE")} className="btn-primary">

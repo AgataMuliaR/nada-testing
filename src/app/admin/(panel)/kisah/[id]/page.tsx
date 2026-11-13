@@ -14,7 +14,7 @@ export default async function EditStoryPage({ params }: { params: Promise<{ id: 
   if (!s) notFound();
   return (
     <div className="max-w-4xl">
-      <h1 className="mb-6 text-4xl">Ubah kisah</h1>
+      <h1 className="mb-8 text-[2.5rem] leading-tight">Ubah kisah</h1>
       <StoryForm
         products={products}
         initial={{

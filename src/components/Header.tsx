@@ -4,35 +4,43 @@ import { UserIcon } from "./Icons";
 import { SearchBar } from "./SearchBar";
 import { CartLink } from "./CartLink";
 import { MobileNav } from "./MobileNav";
-import { NAV } from "@/lib/constants";
+import { NavLinks } from "./NavLinks";
 
 export async function Header() {
   const user = await getCurrentUser();
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-sand bg-ivory">
-      <div className="wrap flex h-full items-center justify-between gap-2">
-        <div className="flex items-center gap-1">
+    <header className="sticky top-0 z-40 h-16 border-b border-line/70 bg-ivory">
+      <div className="wrap grid h-full grid-cols-[1fr_auto_1fr] items-center gap-2 md:grid-cols-[auto_1fr_auto] md:gap-10">
+        <div className="flex items-center">
           <MobileNav userName={user?.name ?? null} />
-          <Link href="/" className="font-serif text-[1.7rem] font-medium tracking-[0.16em]" aria-label="NADA — Beranda">
+          <Link
+            href="/"
+            className="hidden font-serif text-[1.75rem] font-medium leading-none tracking-[0.22em] transition-colors duration-200 hover:text-deep md:block"
+            aria-label="NADA — Beranda"
+          >
             NADA
           </Link>
         </div>
 
-        <nav aria-label="Menu utama" className="hidden items-center gap-9 md:flex">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="caps text-ink transition-colors hover:text-deep">
-              {n.label}
-            </Link>
-          ))}
-        </nav>
+        {/* Logo di tengah pada layar kecil, menu di tengah pada desktop */}
+        <Link
+          href="/"
+          className="font-serif text-[1.6rem] font-medium leading-none tracking-[0.22em] md:hidden"
+          aria-label="NADA — Beranda"
+        >
+          NADA
+        </Link>
+        <div className="hidden justify-center md:flex">
+          <NavLinks />
+        </div>
 
-        <div className="flex items-center">
+        <div className="flex items-center justify-end">
           <SearchBar />
           <CartLink />
           <Link
             href={user ? "/akun" : "/masuk"}
             aria-label={user ? `Akun ${user.name}` : "Masuk"}
-            className="grid size-11 place-items-center rounded-md hover:bg-sand"
+            className="icon-btn hidden sm:grid"
           >
             <UserIcon />
           </Link>

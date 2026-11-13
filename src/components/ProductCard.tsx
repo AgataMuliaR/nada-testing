@@ -7,59 +7,82 @@ import type { CardProduct } from "@/lib/catalog";
 
 export function ProductCard({ p, priority = false }: { p: CardProduct; priority?: boolean }) {
   const [idx, setIdx] = useState(0);
+  // Pratinjau tampilan saja: foto warna yang sedang disorot (hover/fokus) pada swatch.
+  const [preview, setPreview] = useState<number | null>(null);
   const c = p.colors[idx];
+  const shown = p.colors[preview ?? idx] ?? c;
   // Warna terpilih ikut terbawa ke halaman detail lewat parameter ?warna=
   const href = `/shop/${p.slug}${c ? `?warna=${c.id}` : ""}`;
 
   return (
     <article className="group">
-      <Link href={href} className="relative block aspect-[3/4] overflow-hidden rounded-md bg-sand" aria-label={`${p.name}, warna ${c?.name ?? ""}`}>
-        {c?.image && (
+      <Link
+        href={href}
+        className="photo-frame photo-zoom aspect-[3/4]"
+        aria-label={`${p.name}, warna ${c?.name ?? ""}`}
+      >
+        {shown?.image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            key={c.id}
-            src={c.image}
-            alt={`${p.name} warna ${c.name}`}
+            key={shown.id}
+            src={shown.image}
+            alt={`${p.name} warna ${shown.name}`}
             width={600}
             height={800}
             loading={priority ? "eager" : "lazy"}
-            className="fade-in h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className={`fade-in h-full w-full object-cover ${p.soldOut ? "opacity-70" : ""}`}
           />
         )}
-        <span className="absolute left-2 top-2 flex gap-1">
-          {p.soldOut ? <span className="badge">Habis</span> : p.isNew ? <span className="badge">Baru</span> : null}
+        {(p.soldOut || p.isNew) && (
+          <span className="absolute left-3 top-3">
+            <span className="badge">{p.soldOut ? "Habis" : "Baru"}</span>
+          </span>
+        )}
+        <span
+          aria-hidden
+          className="caps pointer-events-none absolute inset-x-3 bottom-3 hidden translate-y-2 bg-ivory/95 py-2.5 text-center text-ink opacity-0 transition-all duration-300 ease-[var(--ease-calm)] group-hover:translate-y-0 group-hover:opacity-100 lg:block"
+        >
+          Lihat detail
         </span>
       </Link>
 
-      <div className="mt-3">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-serif text-xl leading-tight">
-            <Link href={href} className="hover:text-deep">{p.name}</Link>
+      <div className="mt-4">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+          <h3 className="font-serif text-[1.375rem] leading-tight">
+            <Link href={href} className="transition-colors duration-200 hover:text-deep">{p.name}</Link>
           </h3>
-          <p className="shrink-0 text-sm text-ink">{formatRupiah(p.price)}</p>
+          <p className="price shrink-0 text-sm text-ink">{formatRupiah(p.price)}</p>
         </div>
 
         {p.colors.length > 0 && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-0.5" role="group" aria-label={`Pilih warna ${p.name}`}>
+          <div
+            className="-ml-1.5 mt-1.5 flex flex-wrap items-center"
+            role="group"
+            aria-label={`Pilih warna ${p.name}`}
+            onMouseLeave={() => setPreview(null)}
+          >
             {p.colors.map((col, i) => (
               <button
                 key={col.id}
                 type="button"
                 onClick={() => setIdx(i)}
+                onMouseEnter={() => setPreview(i)}
+                onFocus={() => setPreview(i)}
+                onBlur={() => setPreview(null)}
                 aria-label={`Warna ${col.name}${col.soldOut ? " (habis)" : ""}`}
                 aria-pressed={i === idx}
                 title={col.name}
-                className="grid size-7 place-items-center rounded-full"
+                className="group/sw grid size-8 place-items-center rounded-full"
               >
                 <span
-                  className={`block size-[18px] rounded-full border border-black/10 transition-all duration-200 ${
-                    i === idx ? "outline outline-1 outline-offset-2 outline-deep" : ""
+                  className={`block size-[18px] rounded-full border border-black/10 transition-[transform,box-shadow] duration-200 ease-[var(--ease-calm)] group-hover/sw:scale-110 ${
+                    i === idx ? "shadow-[0_0_0_2px_var(--color-ivory),0_0_0_3px_var(--color-deep)]" : ""
                   } ${col.soldOut ? "opacity-40" : ""}`}
                   style={{ backgroundColor: col.hex }}
                 />
               </button>
             ))}
-            <span className="ml-1.5 text-xs text-muted" aria-live="polite">{c?.name}</span>
+            <span className="ml-1 text-xs text-muted" aria-live="polite">{c?.name}</span>
           </div>
         )}
       </div>
