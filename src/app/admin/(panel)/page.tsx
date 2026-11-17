@@ -41,14 +41,14 @@ export default async function DashboardPage() {
         ))}
       </ul>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <section>
+      <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
+        <section className="card p-5 sm:p-6">
           <h2 className="text-2xl">Pesanan terbaru</h2>
           {recent.length === 0 ? <p className="mt-3 text-sm text-muted">Belum ada pesanan.</p> : (
-            <ul className="mt-3 divide-y divide-line border-y border-line">
+            <ul className="mt-4 divide-y divide-line border-t border-line">
               {recent.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/admin/pesanan/${o.code}`} className="flex items-center justify-between gap-3 py-3 text-sm hover:bg-sand-soft">
+                  <Link href={`/admin/pesanan/${o.code}`} className="-mx-2 flex items-center justify-between gap-3 rounded-[2px] px-2 py-3 text-sm hover:bg-sand-soft">
                     <span>
                       <span className="block font-medium">{o.code}</span>
                       <span className="text-muted">{o.user.name} · {formatDateTime(o.createdAt)}</span>
@@ -64,10 +64,10 @@ export default async function DashboardPage() {
           )}
         </section>
 
-        <section>
+        <section className="card p-5 sm:p-6">
           <h2 className="text-2xl">Stok menipis <span className="text-base text-muted">(≤ {LOW_STOCK})</span></h2>
           {lowStock.length === 0 ? <p className="mt-3 text-sm text-muted">Semua stok aman.</p> : (
-            <ul className="mt-3 divide-y divide-line border-y border-line">
+            <ul className="mt-4 divide-y divide-line border-t border-line">
               {lowStock.map((v) => (
                 <li key={v.id} className="flex items-center justify-between gap-3 py-3 text-sm">
                   <Link href={`/admin/produk/${v.color.product.id}`} className="hover:text-deep">

@@ -16,10 +16,10 @@ export function CartView() {
         <div className="space-y-5 lg:col-span-8">
           {[0, 1].map((i) => (
             <div key={i} className="flex animate-pulse gap-5 border-b border-line pb-6">
-              <div className="aspect-[3/4] w-24 rounded-[2px] bg-sand-soft sm:w-28" />
+              <div className="aspect-[3/4] w-24 rounded-lg bg-sand-soft sm:w-28" />
               <div className="flex-1 space-y-3 pt-1">
-                <div className="h-5 w-1/2 rounded-[2px] bg-sand-soft" />
-                <div className="h-4 w-1/3 rounded-[2px] bg-sand-soft" />
+                <div className="h-5 w-1/2 rounded-lg bg-sand-soft" />
+                <div className="h-4 w-1/3 rounded-lg bg-sand-soft" />
               </div>
             </div>
           ))}
@@ -73,7 +73,7 @@ export function CartView() {
                 )}
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
-                  <div className="inline-flex items-center rounded-[2px] border border-line bg-paper" role="group" aria-label={`Jumlah ${l.name}`}>
+                  <div className="inline-flex items-center rounded-lg border border-line bg-paper" role="group" aria-label={`Jumlah ${l.name}`}>
                     <button type="button" aria-label="Kurangi jumlah" onClick={() => setQty(l.variantId, l.qty - 1)} className="grid size-11 place-items-center transition-colors duration-200 hover:bg-sand-soft active:bg-sand"><MinusIcon width={16} /></button>
                     <span key={l.qty} className="price pop w-8 text-center text-sm">{l.qty}</span>
                     <button type="button" aria-label="Tambah jumlah" disabled={l.qty >= l.stock} onClick={() => setQty(l.variantId, l.qty + 1)} className="grid size-11 place-items-center transition-colors duration-200 hover:bg-sand-soft active:bg-sand disabled:opacity-40 disabled:hover:bg-transparent"><PlusIcon width={16} /></button>

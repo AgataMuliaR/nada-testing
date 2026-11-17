@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { MenuIcon, CloseIcon, ArrowIcon } from "./Icons";
 import { logout } from "@/actions/auth";
 import { NAV } from "@/lib/constants";
+import { Logogram, Logotype, Shape } from "./Brand";
 
 export function MobileNav({ userName }: { userName: string | null }) {
   const [open, setOpen] = useState(false);
@@ -30,9 +31,12 @@ export function MobileNav({ userName }: { userName: string | null }) {
         <MenuIcon />
       </button>
       {open && (
-        <div className="fade-in fixed inset-0 z-50 flex flex-col bg-ivory" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="wrap flex h-16 shrink-0 items-center justify-between border-b border-line/70">
-            <span className="font-serif text-[1.6rem] leading-none tracking-[0.22em]">NADA</span>
+        <div className="fade-in fixed inset-0 z-50 flex flex-col overflow-hidden bg-ivory" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="wrap flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-plum/12">
+            <span className="flex items-center gap-3 text-plum">
+              <Logogram className="w-8" />
+              <Logotype className="w-[78px]" title="NĀDĀ" />
+            </span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Tutup menu" className="icon-btn -mr-2.5">
               <CloseIcon />
             </button>
@@ -46,16 +50,20 @@ export function MobileNav({ userName }: { userName: string | null }) {
                     <Link
                       href={n.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex min-h-16 items-center justify-between font-serif text-[2.1rem] leading-none ${active ? "text-deep" : ""}`}
+                      className="flex min-h-16 items-center justify-between font-serif text-[2.1rem] leading-none text-plum"
                     >
-                      {n.label}
-                      <ArrowIcon className="text-stone" aria-hidden />
+                      <span className="flex items-center gap-3">
+                        {active && <Shape name="star" className="w-4 text-tangerine" />}
+                        {n.label}
+                      </span>
+                      <ArrowIcon className="text-plum/40" aria-hidden />
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <div className="mt-auto flex flex-col gap-3 pt-10 text-sm">
+            <Logogram className="pointer-events-none absolute -bottom-24 -right-24 w-80 text-blush" />
+            <div className="relative mt-auto flex flex-col gap-3 pt-10 text-sm">
               {userName ? (
                 <>
                   <Link href="/akun" className="btn-outline">Akun saya ({userName})</Link>

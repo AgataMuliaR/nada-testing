@@ -15,7 +15,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <div className="wrap page-top">
       <header className="border-b border-line pb-8">
-        <p className="caps enter enter-1 text-deep">Pencarian</p>
+        <p className="eyebrow enter enter-1">Pencarian</p>
         <h1 className="h-page enter enter-2 mt-3 break-words">{q ? <>Hasil untuk “{q}”</> : "Cari di NADA"}</h1>
         {q && !none && (
           <p className="enter enter-3 mt-4 text-sm text-muted">

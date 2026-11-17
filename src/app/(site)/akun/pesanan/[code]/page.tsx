@@ -47,15 +47,15 @@ export default async function OrderPage({
     <div className="wrap page-top">
       {baru && <ClearCart />}
       {baru && (
-        <p role="status" className="slide-down mb-8 rounded-[2px] border border-sage bg-sage/25 px-4 py-3">
+        <p role="status" className="slide-down mb-8 rounded-lg border border-sage bg-sage/25 px-4 py-3">
           Pesanan berhasil dibuat. Silakan selesaikan pembayaran di bawah ini.
         </p>
       )}
-      {galat && <p role="alert" className="slide-down mb-8 rounded-[2px] border border-clay bg-clay/15 px-4 py-3 text-sm">{galat.slice(0, 200)}</p>}
+      {galat && <p role="alert" className="slide-down mb-8 rounded-lg border border-clay bg-clay/15 px-4 py-3 text-sm">{galat.slice(0, 200)}</p>}
       <Link href="/akun" className="caps link-draw text-ink transition-colors duration-200 hover:text-deep">← Semua pesanan</Link>
       <header className="mt-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-8">
         <div>
-          <p className="caps text-deep">Pesanan</p>
+          <p className="eyebrow">Pesanan</p>
           <h1 className="h-page mt-3 break-all">{order.code}</h1>
           <p className="mt-2 text-sm text-muted">Dibuat {formatDateTime(order.createdAt)}</p>
         </div>
@@ -79,7 +79,7 @@ export default async function OrderPage({
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {order.items.map((it) => (
               <li key={it.id} className="flex gap-4 py-4">
-                <div className="aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-[2px] bg-sand-soft">
+                <div className="aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-lg bg-sand-soft">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {it.image && <img src={it.image} alt="" className="h-full w-full object-cover" />}
                 </div>
@@ -120,7 +120,7 @@ export default async function OrderPage({
               ) : (
                 <>
                   <p className="text-[15px]">Transfer sebesar <strong className="font-medium">{formatRupiah(order.total)}</strong> ke:</p>
-                  <p className="whitespace-pre-line rounded-[2px] bg-sand-soft p-4 text-[15px]">{s.bankInfo}</p>
+                  <p className="whitespace-pre-line rounded-lg bg-sand-soft p-4 text-[15px]">{s.bankInfo}</p>
                   {waUrl && (
                     <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
                       <SocialIcon platform="whatsapp" width={18} height={18} /> Konfirmasi lewat WhatsApp

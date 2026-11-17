@@ -62,7 +62,7 @@ export function CheckoutForm({ defaultName, shippingFee, freeShippingMin }: Prop
         <ul className="mt-5 divide-y divide-line border-y border-line">
           {lines.map((l) => (
             <li key={l.variantId} className="flex gap-4 py-4">
-              <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-[2px] bg-ivory">
+              <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-lg bg-ivory">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {l.image && <img src={l.image} alt="" className="h-full w-full object-cover" />}
               </div>

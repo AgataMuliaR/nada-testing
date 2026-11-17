@@ -14,8 +14,8 @@ export default async function ContactPage() {
   return (
     <div className="wrap page-top">
       <header className="max-w-2xl">
-        <p className="caps enter enter-1 text-deep">Contact</p>
-        <h1 className="h-page enter enter-2 mt-3">Ada yang ingin ditanyakan?</h1>
+        <p className="eyebrow enter enter-1">Contact</p>
+        <h1 className="h-page enter enter-2 mt-4">Ada yang ingin <span className="accent">ditanyakan?</span></h1>
         <p className="lede enter enter-3 mt-5">Tulis pesan, atau sapa kami langsung lewat WhatsApp. Kami membalas pada jam layanan.</p>
       </header>
 

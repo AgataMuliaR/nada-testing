@@ -24,8 +24,8 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     <div className="wrap page-top">
       <header className="grid gap-8 border-b border-line pb-8 md:grid-cols-12 md:items-end md:gap-8">
         <div className="md:col-span-7">
-          <p className="caps enter enter-1 text-deep">Shop</p>
-          <h1 className="h-page enter enter-2 mt-3">Semua koleksi</h1>
+          <p className="eyebrow enter enter-1">Shop</p>
+          <h1 className="h-page enter enter-2 mt-4">Semua <span className="accent">koleksi</span></h1>
         </div>
         <div className="enter enter-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:col-span-5 md:justify-end">
           <p className="text-sm text-muted md:hidden">{products.length} produk</p>

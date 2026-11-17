@@ -32,7 +32,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
   return (
     <article className="page-top">
       <header className="wrap max-w-3xl text-center">
-        <p className="caps enter enter-1 text-deep">
+        <p className="eyebrow enter enter-1">
           <Link href="/kisah" className="link-draw transition-colors duration-200 hover:text-deep-dark">Kisah</Link>
           <span aria-hidden className="mx-2 text-stone">·</span>
           {formatDate(s.publishedAt)}
@@ -66,7 +66,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         <section className="section-y mt-16 bg-sand-soft">
           <div className="wrap">
             <Reveal>
-              <p className="caps text-deep">Dari kisah ini</p>
+              <p className="eyebrow">Dari kisah ini</p>
               <h2 className="h-section mb-10 mt-3">Koleksi dalam kisah ini</h2>
             </Reveal>
             <Reveal stagger className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">

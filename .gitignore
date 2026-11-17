@@ -6,3 +6,7 @@ next-env.d.ts
 prisma/*.db
 prisma/*.db-journal
 data/
+
+# screenshot & cache pengecekan desain
+/shots
+/.taste-skill

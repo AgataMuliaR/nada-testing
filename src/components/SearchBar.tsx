@@ -111,10 +111,10 @@ export function SearchBar() {
                       <ul>
                         {res.products.map((p) => (
                           <li key={p.slug}>
-                            <Link href={`/shop/${p.slug}`} className="flex items-center gap-3 rounded-[2px] p-2 transition-colors duration-200 hover:bg-sand-soft">
+                            <Link href={`/shop/${p.slug}`} className="flex items-center gap-3 rounded-lg p-2 transition-colors duration-200 hover:bg-sand-soft">
                               {p.image && (
                                 // eslint-disable-next-line @next/next/no-img-element
-                                <img src={p.image} alt="" className="h-14 w-11 rounded-[2px] bg-sand-soft object-cover" />
+                                <img src={p.image} alt="" className="h-14 w-11 rounded-lg bg-sand-soft object-cover" />
                               )}
                               <span className="text-sm">
                                 <span className="block font-medium">{p.name}</span>
@@ -132,7 +132,7 @@ export function SearchBar() {
                       <ul>
                         {res.stories.map((s) => (
                           <li key={s.slug}>
-                            <Link href={`/kisah/${s.slug}`} className="block rounded-[2px] p-2 font-serif text-lg leading-snug transition-colors duration-200 hover:bg-sand-soft">
+                            <Link href={`/kisah/${s.slug}`} className="block rounded-lg p-2 font-serif text-lg leading-snug transition-colors duration-200 hover:bg-sand-soft">
                               {s.title}
                             </Link>
                           </li>

@@ -1,29 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-cormorant",
+// Font resmi brand NĀDĀ (nada-brand/4. Font): Headline, Body, Accent.
+const classico = localFont({
+  src: [
+    { path: "./fonts/URWClassico-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/URWClassico-Italic.ttf", weight: "400", style: "italic" },
+    { path: "./fonts/URWClassico-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-classico",
   display: "swap",
 });
-const sans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-sans",
+const karla = localFont({
+  src: [
+    { path: "./fonts/Karla-VariableFont_wght.ttf", weight: "200 800", style: "normal" },
+    { path: "./fonts/Karla-Italic-VariableFont_wght.ttf", weight: "200 800", style: "italic" },
+  ],
+  variable: "--font-karla",
+  display: "swap",
+});
+const ivyora = localFont({
+  src: [
+    { path: "./fonts/IvyOraDisplay-Light.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/IvyOraDisplay-LightItalic.ttf", weight: "300", style: "italic" },
+    { path: "./fonts/IvyOraDisplay-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/IvyOraDisplay-RegularItalic.ttf", weight: "400", style: "italic" },
+  ],
+  variable: "--font-ivyora",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL || "http://localhost:3000"),
-  title: { default: "NADA — Abaya minimalis dengan cerita", template: "%s — NADA" },
+  title: { default: "NĀDĀ — Abaya, a Call to Modesty and Faith", template: "%s — NĀDĀ" },
   description:
-    "NADA adalah toko abaya minimalis yang memadukan katalog belanja dengan cerita di balik setiap koleksi.",
-  openGraph: { siteName: "NADA", locale: "id_ID", type: "website" },
+    "NĀDĀ (Nafahatul Huda) adalah abaya yang mengajak muslimah berpakaian santun dan dekat dengan nilai Islam, lengkap dengan kisah di balik setiap koleksi.",
+  openGraph: { siteName: "NĀDĀ", locale: "id_ID", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#F6F3EC" };
+export const viewport: Viewport = { themeColor: "#F9F6C7" };
 
 // Beberapa ekstensi browser (mis. Bitdefender TrafficLight) menyuntikkan atribut seperti
 // `bis_skin_checked` ke HTML sebelum React hidrasi, sehingga muncul peringatan "hydration mismatch"
@@ -39,7 +55,7 @@ if(n.querySelectorAll){var q=n.querySelectorAll("[bis_skin_checked],[bis_registe
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${classico.variable} ${karla.variable} ${ivyora.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRS }} />
       </head>

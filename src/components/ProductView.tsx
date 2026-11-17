@@ -74,7 +74,7 @@ export function ProductView({ name, price, category, description, material, colo
                     onClick={() => setIi(i)}
                     aria-label={`Lihat foto ${i + 1}`}
                     aria-current={i === ii}
-                    className={`relative block aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-sand-soft transition-opacity duration-200 after:absolute after:inset-0 after:rounded-[2px] after:border after:transition-colors after:duration-200 ${
+                    className={`relative block aspect-[3/4] w-full overflow-hidden rounded-lg bg-sand-soft transition-opacity duration-200 after:absolute after:inset-0 after:rounded-lg after:border after:transition-colors after:duration-200 ${
                       i === ii ? "after:border-ink" : "opacity-70 after:border-transparent hover:opacity-100"
                     }`}
                   >
@@ -90,7 +90,7 @@ export function ProductView({ name, price, category, description, material, colo
 
       {/* Info & pembelian */}
       <div className="lg:col-span-5 lg:self-start lg:sticky lg:top-24">
-        <p className="caps enter enter-1 text-deep">{category}</p>
+        <p className="eyebrow enter enter-1">{category}</p>
         <h1 className="h-page enter enter-2 mt-3">{name}</h1>
         <p className="price enter enter-3 mt-4 text-xl">{formatRupiah(price)}</p>
 
@@ -145,8 +145,10 @@ export function ProductView({ name, price, category, description, material, colo
                     setQty((q) => Math.min(q, v.stock));
                   }}
                   aria-pressed={v.id === variantId}
-                  className={`min-h-12 min-w-14 rounded-[2px] border px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-200 active:translate-y-px ${
-                    v.id === variantId ? "border-ink bg-ink text-ivory" : "border-line bg-paper hover:border-ink"
+                  className={`min-h-12 min-w-14 rounded-lg border px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-200 active:translate-y-px ${
+                    v.id === variantId
+                      ? "border-deep bg-blush font-semibold text-plum shadow-[inset_0_0_0_1px_var(--color-deep)]"
+                      : "border-line bg-paper hover:border-deep hover:bg-blush/40"
                   } ${out ? "cursor-not-allowed text-stone line-through hover:border-line active:translate-y-0" : ""}`}
                 >
                   {v.size}
@@ -168,7 +170,7 @@ export function ProductView({ name, price, category, description, material, colo
         </fieldset>
 
         <div className="mt-6 flex flex-wrap items-stretch gap-3">
-          <div className="inline-flex items-center rounded-[2px] border border-line bg-paper" role="group" aria-label="Jumlah">
+          <div className="inline-flex items-center rounded-lg border border-line bg-paper" role="group" aria-label="Jumlah">
             <button type="button" aria-label="Kurangi jumlah" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid size-12 place-items-center transition-colors duration-200 hover:bg-sand-soft active:bg-sand"><MinusIcon width={16} /></button>
             <span className="price w-8 text-center text-sm" aria-live="polite">{qty}</span>
             <button type="button" aria-label="Tambah jumlah" onClick={() => setQty((q) => Math.min(variant?.stock ?? 10, q + 1))} className="grid size-12 place-items-center transition-colors duration-200 hover:bg-sand-soft active:bg-sand"><PlusIcon width={16} /></button>
@@ -179,7 +181,7 @@ export function ProductView({ name, price, category, description, material, colo
         </div>
 
         {added && (
-          <p role="status" className="slide-down mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[2px] border border-sage bg-sage/25 px-4 py-3 text-sm">
+          <p role="status" className="slide-down mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-sage bg-sage/25 px-4 py-3 text-sm">
             <CheckIcon width={18} className="pop text-deep" /> Ditambahkan ke keranjang.
             <Link href="/cart" className="link ml-auto inline-flex items-center gap-1">Lihat keranjang <ArrowIcon width={14} height={14} /></Link>
           </p>

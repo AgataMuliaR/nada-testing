@@ -12,7 +12,7 @@ export type StoryCardData = {
 export function StoryCard({ s }: { s: StoryCardData }) {
   return (
     <article className="group">
-      <Link href={`/kisah/${s.slug}`} className="photo-frame photo-zoom aspect-[3/2]" tabIndex={-1} aria-hidden>
+      <Link href={`/kisah/${s.slug}`} className="photo-frame photo-zoom aspect-[3/2] transition-transform duration-300 ease-[var(--ease-calm)] hover:-translate-y-0.5" tabIndex={-1} aria-hidden>
         {s.cover && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -25,9 +25,9 @@ export function StoryCard({ s }: { s: StoryCardData }) {
           />
         )}
       </Link>
-      <p className="caps mt-5 text-muted">{formatDate(s.publishedAt)}</p>
-      <h3 className="mt-2 font-serif text-[1.625rem] leading-snug">
-        <Link href={`/kisah/${s.slug}`} className="transition-colors duration-200 hover:text-deep">{s.title}</Link>
+      <p className="eyebrow mt-5">{formatDate(s.publishedAt)}</p>
+      <h3 className="mt-2 font-serif text-[1.625rem] leading-snug text-plum">
+        <Link href={`/kisah/${s.slug}`} className="link-draw transition-colors duration-200 hover:text-deep-dark">{s.title}</Link>
       </h3>
       <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-muted">{s.excerpt}</p>
     </article>

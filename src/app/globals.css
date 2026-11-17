@@ -1,30 +1,56 @@
 @import "tailwindcss";
 
-/* Palet dan tipografi NADA (PRD bagian 7).
-   Catatan kontras: Stone (#8C8C82) hanya ±3:1 di atas Ivory, sehingga dipakai untuk garis dan placeholder saja.
-   Teks sekunder memakai Muted (#5E5E55) yang lolos WCAG AA (≥4,5:1) di atas Ivory maupun Sand.
-   Turunan (paper, sand-soft, line, deep-dark) hanya tint/shade dari palet inti — tidak ada warna baru. */
+/* ==========================================================================
+   NĀDĀ — A Call to Modesty and Faith
+   Sumber: nada-brand/1. Brand Guidelines (TheSignIt 2025).
+
+   Palet brand (6 warna resmi):
+     Plum Berry #6F1D3B · Sunshine #F9F6C7 · Blush #F7CEDC
+     Lime #B2AC2B · Sky #A2C3F4 · Tangerine #ED5A36
+   Tipografi brand:
+     Headline  URW Classico   → --font-serif (dipakai h1–h4 dan .font-serif)
+     Body      Karla          → --font-sans
+     Accent    IvyOra Display → --font-accent (miring, untuk satu-dua kata)
+
+   Nama token lama (ivory, deep, sage, …) tetap dipakai komponen, jadi nilainya
+   dipetakan ke palet brand di bawah. Kontras teks (WCAG AA):
+     ink di sunshine 15.9:1 · muted di sunshine 7.3:1 · muted di blush 5.7:1
+     plum di sunshine 9.9:1 · sunshine di plum 9.9:1 · ink di lime 7.4:1
+   Lime & Tangerine tidak dipakai untuk teks kecil di atas sunshine.
+   ========================================================================== */
 @theme {
-  --color-ivory: #f6f3ec;
-  --color-paper: #fbf9f5;      /* ivory lebih terang: panel & formulir */
-  --color-sand: #e6dfd1;
-  --color-sand-soft: #eee9df;  /* antara ivory & sand: latar foto */
-  --color-line: #dcd3c2;       /* sand sedikit lebih gelap: garis rambut */
-  --color-sage: #b7c4b2;
-  --color-deep: #5f705f;
-  --color-deep-dark: #4d5c4d;
-  --color-ink: #23231b;
-  --color-stone: #8c8c82;
-  --color-muted: #5e5e55;
-  --color-clay: #b88e78;
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  /* Palet brand */
+  --color-plum: #6f1d3b;
+  --color-plum-dark: #551430;
+  --color-sunshine: #f9f6c7;
+  --color-blush: #f7cedc;
+  --color-lime: #b2ac2b;
+  --color-sky: #a2c3f4;
+  --color-tangerine: #ed5a36;
+
+  /* Peran (nama lama → nilai brand) */
+  --color-ivory: #f9f6c7;      /* latar halaman = Sunshine */
+  --color-paper: #fcfbe8;      /* panel & formulir: Sunshine lebih terang */
+  --color-sand: #f7cedc;       /* latar sekunder & hover = Blush */
+  --color-sand-soft: #fbe3eb;  /* latar foto: Blush lebih muda */
+  --color-line: #e4d3b4;       /* garis rambut: Plum 18% di atas Sunshine */
+  --color-sage: #f7cedc;       /* seleksi, garis link, status sukses = Blush */
+  --color-deep: #6f1d3b;       /* warna aksi utama = Plum Berry */
+  --color-deep-dark: #551430;
+  --color-ink: #2e0e1a;        /* teks: Plum sangat gelap */
+  --color-stone: #a8908f;      /* garis & placeholder saja */
+  --color-muted: #6b4652;      /* teks sekunder */
+  --color-clay: #ed5a36;       /* galat/peringatan = Tangerine */
+
+  --font-serif: var(--font-classico), "URW Classico", Optima, Candara, sans-serif;
+  --font-sans: var(--font-karla), Karla, system-ui, sans-serif;
+  --font-accent: var(--font-ivyora), "IvyOra Display", Georgia, serif;
 
   --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --header-h: 4rem;
+  --header-h: 4.5rem;
 }
 
-/* Aturan dasar berada di layer base agar utility Tailwind (font-sans, leading-*, dll.) tetap menang. */
+/* Aturan dasar berada di layer base agar utility Tailwind tetap menang. */
 @layer base {
 :root {
   color-scheme: light;
@@ -48,9 +74,9 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
@@ -59,19 +85,19 @@ p { text-wrap: pretty; }
 :focus-visible {
   outline: 2px solid var(--color-deep);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--color-sage);
+  background: var(--color-blush);
+  color: var(--color-plum-dark);
 }
 }
 
 /* ---------- Tata letak ---------- */
 @utility wrap {
-  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
+  @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
 }
-/* Ritme vertikal: satu jarak untuk semua section */
 @utility section-y {
   @apply py-20 md:py-28;
 }
@@ -81,25 +107,44 @@ p { text-wrap: pretty; }
 
 /* ---------- Tipografi ---------- */
 @utility caps {
-  @apply font-sans text-[11px] font-medium uppercase leading-normal tracking-[0.2em];
+  @apply font-sans text-[12px] font-semibold uppercase leading-normal tracking-[0.18em];
+}
+/* Label kecil dengan bunga empat kelopak (elemen brand) di depannya */
+@utility eyebrow {
+  @apply caps inline-flex items-center gap-2.5 text-deep;
+  &::before {
+    content: "";
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    background: var(--color-tangerine);
+    mask: url(/brand/el-star.png) center / contain no-repeat;
+  }
+}
+/* Aksen IvyOra Display miring: satu-dua kata saja */
+@utility accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0;
 }
 @utility display {
   font-family: var(--font-serif);
-  font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.75rem, 1.5rem + 5.2vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 @utility h-page {
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 3.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.5rem, 1.8rem + 2.8vw, 4rem);
+  line-height: 1.04;
+  color: var(--color-plum);
 }
 @utility h-section {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.1rem, 1.6rem + 1.8vw, 3rem);
+  line-height: 1.08;
+  color: var(--color-plum);
 }
 @utility lede {
   @apply text-[17px] leading-relaxed text-muted;
@@ -109,51 +154,57 @@ p { text-wrap: pretty; }
   letter-spacing: 0.01em;
 }
 
-/* ---------- Tombol ---------- */
+/* ---------- Tombol: pil (lingkaran adalah bentuk dasar brand) ---------- */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[2px] px-7 py-3 text-[13px] font-medium uppercase tracking-[0.14em] select-none disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-[13px] font-semibold uppercase tracking-[0.14em] select-none disabled:cursor-not-allowed disabled:opacity-50;
   transition: background-color 200ms var(--ease-calm), color 200ms var(--ease-calm),
-    border-color 200ms var(--ease-calm), transform 120ms var(--ease-calm);
+    border-color 200ms var(--ease-calm), transform 160ms var(--ease-calm), box-shadow 200ms var(--ease-calm);
+  &:hover:not(:disabled) { transform: translateY(-1px); }
   &:active:not(:disabled) { transform: translateY(1px); }
   & svg { transition: transform 200ms var(--ease-calm); }
   &:hover:not(:disabled) svg.nudge { transform: translateX(3px); }
 }
 @utility btn-primary {
-  @apply btn bg-deep text-white hover:bg-deep-dark;
+  @apply btn bg-deep text-sunshine hover:bg-deep-dark;
+  &:hover:not(:disabled) { box-shadow: 0 6px 18px -8px rgb(111 29 59 / 0.55); }
 }
 @utility btn-outline {
-  @apply btn border border-ink/80 text-ink hover:border-deep hover:bg-deep hover:text-white;
+  @apply btn border border-deep/70 text-deep hover:border-deep hover:bg-deep hover:text-sunshine;
+}
+/* Tombol di atas latar Plum */
+@utility btn-light {
+  @apply btn bg-sunshine text-plum hover:bg-blush;
 }
 @utility btn-quiet {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[2px] px-3 py-2.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-sand hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-sand hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility icon-btn {
-  @apply relative grid size-11 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-sand;
+  @apply relative grid size-11 place-items-center rounded-full text-deep transition-colors duration-200 hover:bg-sand;
 }
 
 /* ---------- Formulir ---------- */
 @utility input {
-  @apply w-full rounded-[2px] border border-line bg-paper px-3.5 py-3 text-[15px] text-ink placeholder:text-stone transition-colors duration-200 hover:border-stone/70 focus:border-deep focus:bg-white focus:outline-none focus:ring-1 focus:ring-deep;
+  @apply w-full rounded-lg border border-line bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-stone transition-colors duration-200 hover:border-stone focus:border-deep focus:bg-white focus:outline-none focus:ring-1 focus:ring-deep;
 }
 @utility field-label {
-  @apply mb-1.5 block text-sm font-medium text-ink;
+  @apply mb-1.5 block text-sm font-semibold text-ink;
 }
 
 /* ---------- Permukaan ---------- */
 @utility card {
-  @apply rounded-[2px] border border-line bg-paper;
+  @apply rounded-2xl border border-line bg-paper;
 }
 @utility panel {
-  @apply rounded-[2px] bg-sand-soft;
+  @apply rounded-2xl bg-sand-soft;
 }
 @utility badge {
-  @apply inline-block bg-ivory px-2 py-1 text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-ink;
+  @apply inline-block rounded-full bg-sunshine px-2.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.16em] text-plum;
 }
 @utility tag {
-  @apply inline-block rounded-full bg-sand px-3 py-1 text-xs font-medium text-ink;
+  @apply inline-block rounded-full bg-sand px-3 py-1 text-xs font-semibold text-plum;
 }
 @utility link {
-  @apply text-deep underline decoration-sage decoration-1 underline-offset-4 transition-colors duration-200 hover:text-deep-dark hover:decoration-deep;
+  @apply text-deep underline decoration-tangerine/60 decoration-1 underline-offset-4 transition-colors duration-200 hover:text-deep-dark hover:decoration-deep;
 }
 /* Garis bawah yang ditarik dari kiri saat hover */
 @utility link-draw {
@@ -171,15 +222,35 @@ p { text-wrap: pretty; }
 
 /* Bingkai foto: zoom tipis saat hover kartu (.group) */
 @utility photo-frame {
-  @apply relative block overflow-hidden rounded-[2px] bg-sand-soft;
-  & img { transition: transform 400ms var(--ease-calm), opacity 260ms var(--ease-calm); }
+  @apply relative block overflow-hidden rounded-xl bg-sand-soft;
+  & img { transition: transform 500ms var(--ease-calm), opacity 260ms var(--ease-calm); }
 }
 @utility photo-zoom {
   &:hover img, &:focus-within img { transform: scale(1.03); }
 }
+/* Bingkai lengkung: bentuk label (tag) NĀDĀ */
+@utility arch {
+  border-radius: 999px 999px 1rem 1rem;
+}
+
+/* ---------- Elemen brand (PNG transparan dipakai sebagai mask → warna dari CSS) ---------- */
+.brand-mask {
+  display: block;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+.pattern-quatrefoil {
+  background-color: currentColor;
+  mask: url(/brand/pattern-quatrefoil.png) 0 0 / 56px 56px repeat;
+}
+.pattern-petal {
+  background-color: currentColor;
+  mask: url(/brand/pattern-petal.png) 0 0 / 132px 132px repeat;
+}
 
 /* ---------- Gerak ---------- */
-/* Pergantian foto lembut (200–300 ms) */
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -197,26 +268,25 @@ p { text-wrap: pretty; }
   from { opacity: 0; transform: scale(1.04); }
   to { opacity: 1; transform: none; }
 }
-.enter { animation: rise 400ms var(--ease-calm) both; }
+/* Logogram "mekar": berputar seperempat sambil membesar */
+@keyframes bloom {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: rise 500ms var(--ease-calm) both; }
 .enter-1 { animation-delay: 60ms; }
 .enter-2 { animation-delay: 140ms; }
 .enter-3 { animation-delay: 220ms; }
 .enter-4 { animation-delay: 300ms; }
-.enter-photo { animation: settle 400ms var(--ease-calm) both; }
+.enter-5 { animation-delay: 380ms; }
+.enter-photo { animation: settle 700ms var(--ease-calm) both; }
+.enter-bloom { animation: bloom 1100ms var(--ease-calm) 200ms both; }
 
-/* Reveal saat scroll (lihat components/Reveal.tsx). Hanya disembunyikan bila JS aktif. */
-@media (scripting: enabled) {
-  [data-reveal]:not([data-shown]) { opacity: 0; transform: translateY(16px); }
-  [data-reveal-stagger]:not([data-shown]) > * { opacity: 0; transform: translateY(12px); }
-}
-[data-reveal] { transition: opacity 400ms var(--ease-calm), transform 400ms var(--ease-calm); }
-[data-reveal-stagger] > * { transition: opacity 400ms var(--ease-calm), transform 400ms var(--ease-calm); }
-[data-reveal-stagger] > :nth-child(2) { transition-delay: 60ms; }
-[data-reveal-stagger] > :nth-child(3) { transition-delay: 120ms; }
-[data-reveal-stagger] > :nth-child(4) { transition-delay: 180ms; }
-[data-reveal-stagger] > :nth-child(n + 5) { transition-delay: 220ms; }
+/* Logogram berputar pelan saat disorot (logo header, footer) */
+.spin-hover { transition: transform 700ms var(--ease-calm); }
+a:hover > .spin-hover, .spin-hover:hover { transform: rotate(90deg); }
 
-/* Badge keranjang & pesan status: muncul dengan "pop" kecil */
+/* Badge keranjang & pesan status */
 @keyframes pop {
   0% { transform: scale(0.6); opacity: 0; }
   60% { transform: scale(1.12); opacity: 1; }
@@ -237,7 +307,6 @@ p { text-wrap: pretty; }
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
-  [data-reveal], [data-reveal-stagger] > * { opacity: 1 !important; transform: none !important; }
 }
 
 /* ---------- Isi artikel Kisah ---------- */
@@ -252,27 +321,87 @@ p { text-wrap: pretty; }
   float: left;
   font-size: 3.6em;
   line-height: 0.85;
-  padding: 0.08em 0.1em 0 0;
-  color: var(--color-deep);
+  padding: 0.08em 0.12em 0 0;
+  color: var(--color-plum);
 }
-.prose-nada h2 { font-size: 2rem; line-height: 1.15; margin-top: 1.9em; }
-.prose-nada h3 { font-size: 1.5rem; line-height: 1.25; margin-top: 1.6em; }
-.prose-nada a { color: var(--color-deep); text-decoration: underline; text-decoration-color: var(--color-sage); text-underline-offset: 3px; }
+.prose-nada h2 { font-size: 2rem; line-height: 1.15; margin-top: 1.9em; color: var(--color-plum); }
+.prose-nada h3 { font-size: 1.5rem; line-height: 1.25; margin-top: 1.6em; color: var(--color-plum); }
+.prose-nada a { color: var(--color-deep); text-decoration: underline; text-decoration-color: var(--color-tangerine); text-underline-offset: 3px; }
 .prose-nada a:hover { text-decoration-color: var(--color-deep); }
 .prose-nada ul { list-style: disc; padding-left: 1.4em; }
 .prose-nada ol { list-style: decimal; padding-left: 1.4em; }
+.prose-nada li::marker { color: var(--color-tangerine); }
 .prose-nada li + li { margin-top: .35em; }
 .prose-nada blockquote {
-  border-left: 1px solid var(--color-deep);
+  border-left: 2px solid var(--color-lime);
   padding: 0.2em 0 0.2em 1.25em;
   margin-block: 1.8em;
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  line-height: 1.4;
-  color: var(--color-deep);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.75rem;
+  line-height: 1.35;
+  color: var(--color-plum);
 }
-.prose-nada img { width: 100%; height: auto; border-radius: 2px; }
+.prose-nada img { width: 100%; height: auto; border-radius: 0.75rem; }
 .prose-nada hr { border-color: var(--color-line); margin-block: 2.5em; }
+
+/* ==========================================================================
+   Panel admin: tampilan lama (Ivory/Sage, Cormorant + DM Sans, sudut 2px).
+   Token warna didefinisikan ulang di dalam .admin-theme, sehingga semua utility
+   (bg-deep, text-muted, border-line, …) otomatis memakai nilai lama di sana.
+   ========================================================================== */
+.admin-theme {
+  --color-ivory: #f6f3ec;
+  --color-paper: #fbf9f5;
+  --color-sand: #e6dfd1;
+  --color-sand-soft: #eee9df;
+  --color-line: #dcd3c2;
+  --color-sage: #b7c4b2;
+  --color-deep: #5f705f;
+  --color-deep-dark: #4d5c4d;
+  --color-ink: #23231b;
+  --color-stone: #8c8c82;
+  --color-muted: #5e5e55;
+  --color-clay: #b88e78;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --header-h: 4rem;
+
+  min-height: 100vh;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+@layer base {
+  .admin-theme :is(h1, h2, h3, h4) {
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .admin-theme :focus-visible { border-radius: 2px; }
+  .admin-theme ::selection { background: var(--color-sage); color: inherit; }
+}
+@layer utilities {
+  .admin-theme .wrap { max-width: 1200px; }
+  .admin-theme .caps { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; }
+  .admin-theme :is(.btn, .btn-primary, .btn-outline, .btn-light, .btn-quiet) { border-radius: 2px; }
+  .admin-theme :is(.btn, .btn-primary, .btn-outline, .btn-light) { font-weight: 500; }
+  .admin-theme :is(.btn, .btn-primary, .btn-outline, .btn-light):hover:not(:disabled) { transform: none; box-shadow: none; }
+  .admin-theme :is(.btn, .btn-primary, .btn-outline, .btn-light):active:not(:disabled) { transform: translateY(1px); }
+  .admin-theme .btn-primary { color: #fff; }
+  .admin-theme .btn-outline { border-color: rgb(35 35 27 / 0.8); color: var(--color-ink); }
+  .admin-theme .btn-outline:hover:not(:disabled) { border-color: var(--color-deep); background: var(--color-deep); color: #fff; }
+  .admin-theme .icon-btn { color: var(--color-ink); }
+  .admin-theme .input { border-radius: 2px; padding-inline: 0.875rem; }
+  .admin-theme .field-label { font-weight: 500; }
+  .admin-theme :is(.card, .panel, .photo-frame) { border-radius: 2px; }
+  .admin-theme .badge { border-radius: 0; padding: 0.25rem 0.5rem; background: var(--color-ivory); color: var(--color-ink); font-weight: 500; letter-spacing: 0.18em; }
+  .admin-theme .tag { color: var(--color-ink); font-weight: 500; }
+  .admin-theme .link { text-decoration-color: var(--color-sage); }
+  .admin-theme .link:hover { text-decoration-color: var(--color-deep); }
+  .admin-theme .rounded-lg { border-radius: 2px; } /* pesan status bersama (ui.tsx) */
+}
 
 /* Editor teks admin */
 .editor:empty::before {

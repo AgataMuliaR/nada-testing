@@ -18,7 +18,7 @@ export function ProductCard({ p, priority = false }: { p: CardProduct; priority?
     <article className="group">
       <Link
         href={href}
-        className="photo-frame photo-zoom aspect-[3/4]"
+        className="photo-frame photo-zoom aspect-[3/4] transition-transform duration-300 ease-[var(--ease-calm)] hover:-translate-y-0.5"
         aria-label={`${p.name}, warna ${c?.name ?? ""}`}
       >
         {shown?.image && (
@@ -35,12 +35,12 @@ export function ProductCard({ p, priority = false }: { p: CardProduct; priority?
         )}
         {(p.soldOut || p.isNew) && (
           <span className="absolute left-3 top-3">
-            <span className="badge">{p.soldOut ? "Habis" : "Baru"}</span>
+            <span className={p.soldOut ? "badge bg-plum text-sunshine" : "badge"}>{p.soldOut ? "Habis" : "Baru"}</span>
           </span>
         )}
         <span
           aria-hidden
-          className="caps pointer-events-none absolute inset-x-3 bottom-3 hidden translate-y-2 bg-ivory/95 py-2.5 text-center text-ink opacity-0 transition-all duration-300 ease-[var(--ease-calm)] group-hover:translate-y-0 group-hover:opacity-100 lg:block"
+          className="caps pointer-events-none absolute inset-x-3 bottom-3 hidden translate-y-2 rounded-full bg-plum/95 py-2.5 text-center text-sunshine opacity-0 transition-all duration-300 ease-[var(--ease-calm)] group-hover:translate-y-0 group-hover:opacity-100 lg:block"
         >
           Lihat detail
         </span>
@@ -48,8 +48,8 @@ export function ProductCard({ p, priority = false }: { p: CardProduct; priority?
 
       <div className="mt-4">
         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-          <h3 className="font-serif text-[1.375rem] leading-tight">
-            <Link href={href} className="transition-colors duration-200 hover:text-deep">{p.name}</Link>
+          <h3 className="font-serif text-[1.375rem] leading-tight text-plum">
+            <Link href={href} className="link-draw transition-colors duration-200 hover:text-deep-dark">{p.name}</Link>
           </h3>
           <p className="price shrink-0 text-sm text-ink">{formatRupiah(p.price)}</p>
         </div>
