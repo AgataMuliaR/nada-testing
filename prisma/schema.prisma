@@ -1,25 +1,25 @@
-// Skema NADA. Default SQLite agar langsung jalan tanpa instalasi.
-// Untuk PostgreSQL: ganti provider menjadi "postgresql" dan DATABASE_URL (lihat README).
+// Skema NADA untuk PostgreSQL (Neon).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
-  id               Int       @id @default(autoincrement())
-  name             String
-  email            String    @unique
-  passwordHash     String
-  role             String    @default("BUYER") // BUYER | ADMIN
-  resetTokenHash   String?
-  resetExpires     DateTime?
-  createdAt        DateTime  @default(now())
-  orders           Order[]
+  id             Int       @id @default(autoincrement())
+  name           String
+  email          String    @unique
+  passwordHash   String
+  role           String    @default("BUYER") // BUYER | ADMIN
+  resetTokenHash String?
+  resetExpires   DateTime?
+  createdAt      DateTime  @default(now())
+  orders         Order[]
 }
 
 model Product {
